@@ -2,12 +2,12 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Yapay zekâ ses taklidi, hesap çalma ve acil para dolandırıcılığına karşı kısa hikâyeler ve 5 kural. Gölcük Şehit Volkan Tantürk MTAL, Bilişim Teknolojileri Alanı.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Yapay zekâ ses taklidi, hesap çalma, acil para, sahte kazanç ve sanal arkadaş dolandırıcılığına karşı beş kısa hikâye ve yedi kural. Gölcük Şehit Volkan Tantürk MTAL, Bilişim Teknolojileri Alanı.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Okulumuz uyarıyor: Sesi tanıdık, arayan değil">
-<meta property="og:description" content="Yapay zekâ dolandırıcılığına karşı 5 dakikalık interaktif uyarı ve kısa video. Öğrenci, öğretmen ve veliler için.">
+<meta property="og:description" content="Yapay zekâ ve sosyal medya dolandırıcılığına karşı beş hikâyelik interaktif uyarı ve kısa video. Öğrenci, öğretmen ve veliler için.">
 <meta property="og:url" content="https://ilkersensei.github.io/ai-dolandiricilik-uyarisi/">
 <meta property="og:image" content="https://ilkersensei.github.io/ai-dolandiricilik-uyarisi/og.png">
 <meta property="og:image:width" content="1200">
@@ -94,6 +94,7 @@ h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.5rem,9.5vw,4.8
 .stage-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-bottom:10px}
 .total{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:20px}
+@media(min-width:720px){.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .tab{text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:10px 12px;font:inherit;cursor:pointer;display:grid;gap:3px;min-width:0;align-content:start}
 .tab b{font-family:var(--f-display);font-weight:700;font-size:1rem;line-height:1.15}
 .tab span{font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
@@ -267,10 +268,10 @@ kbd,.mono{font-family:var(--f-mono)}
       <div>
         <p class="eyebrow">Gölcük Şehit Volkan Tantürk MTAL öğrenci, öğretmen ve velileri için</p>
         <h1>Sesi tanıdık. <span class="hl">Arayan değil.</span></h1>
-        <p class="lead">Yapay zekâ, kısa bir ses kaydından bile bir sesi taklit edebiliyor. Hesaplar çalınıyor, tanıdık biri gibi davranan kişiler acil para istiyor. Üç kısa hikâyede kararı sen ver.</p>
+        <p class="lead">Yapay zekâ, kısa bir ses kaydından bile bir sesi taklit edebiliyor. Hesaplar çalınıyor, tanıdık biri gibi davranan kişiler acil para istiyor, sosyal medyada sahte kazanç vaatleri ve sahte arkadaşlar dolaşıyor. Beş kısa hikâyede kararı sen ver.</p>
         <div class="cta-row">
           <button class="btn" id="go" type="button">Hikâyeye başla</button>
-          <span class="meta">3 hikâye · 6 karar · yaklaşık 5 dakika</span>
+          <span class="meta">5 hikâye · 10 karar · yaklaşık 8 dakika</span>
         </div>
       </div>
       <aside class="callcard" aria-label="Örnek gelen arama">
@@ -288,12 +289,12 @@ kbd,.mono{font-family:var(--f-mono)}
   <main style="display:contents">
 
   <section id="hikaye" aria-labelledby="h-hikaye">
-    <h2 id="h-hikaye">Üç hikâye, altı karar</h2>
+    <h2 id="h-hikaye">Beş hikâye, on karar</h2>
     <p class="sec-sub">Her hikâye farklı bir tuzağı anlatır. Telefondaki ekrana dokun, mesajları oku, sonra kararını ver. Doğru cevap ezber değil, alışkanlık meselesi.</p>
     <noscript><p class="hint">Bu etkileşimli bölüm için JavaScript gerekir. Aşağıdaki kuralları yine de okuyabilirsiniz.</p></noscript>
     <div class="stage-top">
       <span class="tag" id="tagWho">Hikâye</span>
-      <span class="total" id="total">Puan 0 / 12</span>
+      <span class="total" id="total">Puan 0 / 20</span>
     </div>
     <div class="tabs" id="tabs"></div>
     <div class="stage">
@@ -319,12 +320,12 @@ kbd,.mono{font-family:var(--f-mono)}
 
   <section id="karne" aria-labelledby="h-karne">
     <h2 id="h-karne">Karne</h2>
-    <p class="sec-sub">Üç hikâyeyi bitirince sonucun burada görünür. İstediğin hikâyeyi istediğin zaman baştan oynayabilirsin.</p>
+    <p class="sec-sub">Beş hikâyeyi bitirince sonucun burada görünür. İstediğin hikâyeyi istediğin zaman baştan oynayabilirsin.</p>
     <div class="karne">
       <div>
-        <div class="score"><span id="kScore">–</span><span class="of">/ 12</span></div>
+        <div class="score"><span id="kScore">–</span><span class="of" id="kOf">/ 20</span></div>
         <p class="k-title" id="kTitle">Henüz bitmedi</p>
-        <p class="k-text" id="kText">Üç hikâyeyi tamamla.</p>
+        <p class="k-text" id="kText">Beş hikâyeyi tamamla.</p>
         <div class="row k-share">
           <button class="btn small" id="kShare" type="button">Testi diğerleriyle paylaş</button>
           <a class="btn small ghost" id="kWa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp’ta gönder</a>
@@ -336,7 +337,7 @@ kbd,.mono{font-family:var(--f-mono)}
   </section>
 
   <section id="kurallar" aria-labelledby="h-kurallar">
-    <h2 id="h-kurallar">Beş kural</h2>
+    <h2 id="h-kurallar">Yedi kural</h2>
     <p class="sec-sub">Hikâyeleri oynamadan geçeceksen en azından bunları oku. Tek bir alışkanlık, çoğu tuzağı bozar.</p>
     <div class="rules">
       <article class="rule">
@@ -363,6 +364,16 @@ kbd,.mono{font-family:var(--f-mono)}
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div>
         <h3>Ses ve yüz kanıt değil</h3>
         <p>Yapay zekâ ses ve görüntü taklit edebilir. İnandırıcı olması, gerçek olduğunu göstermez.</p>
+      </article>
+      <article class="rule">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg></div>
+        <h3>Kolay kazanca tıklama</h3>
+        <p>“Evden ayda 40.000 TL kazan” ya da “Ödül kazandın, tıkla al” diyen paylaşımlar tuzaktır. Reklamdaki ünlü yüzü de yapay zekâyla taklit edilebilir. Kargo, aktivasyon ya da vergi adıyla ödeme yapma.</p>
+      </article>
+      <article class="rule">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg></div>
+        <h3>Sanal arkadaşa dikkat</h3>
+        <p>Sosyal ağda sana yazan kişi, yapay zekâyla yazışan bir dolandırıcı olabilir. Yüz yüze tanımadığın kişiye para, kod ya da özel fotoğraf gönderme. Israr ederse bir yetişkine anlat.</p>
       </article>
       <article class="rule sos">
         <h3>Dolandırıldıysan</h3>
@@ -403,7 +414,7 @@ kbd,.mono{font-family:var(--f-mono)}
 
     <section class="vid" id="video" aria-labelledby="vh">
     <h2 id="vh">Kısa uyarı videosu</h2>
-    <p class="sec-sub">60 saniyelik sesli video. Aile ve arkadaş gruplarına iletebilirsin.</p>
+    <p class="sec-sub">Yaklaşık bir buçuk dakikalık sesli video. Aile ve arkadaş gruplarına iletebilirsin.</p>
     <video controls preload="metadata" playsinline poster="poster.jpg" src="uyari-videosu.mp4">Tarayıcın videoyu oynatamıyor.</video>
     <a class="btn" href="uyari-videosu.mp4" download>Videoyu indir</a>
   </section>
@@ -412,7 +423,7 @@ kbd,.mono{font-family:var(--f-mono)}
 
   <footer class="foot">
     <p class="by">Hazırlayan: Gölcük Şehit Volkan Tantürk Mesleki ve Teknik Anadolu Lisesi, Bilişim Teknolojileri Alanı</p>
-    <p>Hikâyelerdeki kişiler, olaylar, telefon numaraları, IBAN ve bağlantılar kurgudur.</p>
+    <p>Hikâyelerdeki kişiler, olaylar, reklamlar, telefon numaraları, IBAN ve bağlantılar kurgudur. Videodaki tüm sesler yapay zekâyla üretildi (seslendirme: ElevenLabs).</p>
     <p>Okul farkındalık çalışması. Gerçek bir şüphe durumunda ilgili kurumu bilinen resmi kanallardan arayın.</p>
   </footer>
 </div>
@@ -572,8 +583,105 @@ const CH=[
        why:'Gerçek gibi görünmesi gerçek olduğunu göstermez. Yapay zekâyla üretilen görüntülerde kusur aramak artık yeterli bir güvenlik önlemi değil.'}
     ]}
   ]
+},
+{
+  id:'sosyal', tab:'Sosyal medya', who:'Herkes için',
+  title:'Önüne düşen paylaşım',
+  scene:'Sosyal medyada gezinirken önüne bir reklam düşüyor: “Evden günde 2 saat çalış, ayda 40.000 TL kazan!” Videoda tanınmış bir sunucu bu yöntemi öneriyor.',
+  blurb:'Pazar akşamı. Hakan Bey telefonunda sosyal medyaya bakıyor.',
+  start:{kind:'post',time:'Pazar · 21:10',name:'Sponsorlu',sub:'reklam · sosyal medya',av:'₺',btn:'Reklamı aç',preview:'Evden ayda 40.000 TL kazan! Ünlü sunucu yöntemini anlatıyor…',hint:'Reklamı açmak için düğmeye dokun.'},
+  flags:[
+    ['Kolay kazanç','“Evden ayda 40.000 TL” ya da “ödül kazandın” gibi vaatler, düşünmeden tıklaman için yazılır.'],
+    ['Ünlü yüzü','Ünlülerin yüzü ve sesi yapay zekâyla taklit edilebilir. Reklamda görünmeleri kanıt değil.'],
+    ['Önce küçük bir ücret','“Aktivasyon”, “kargo” ya da “vergi” adıyla istenen küçük ücret, kart bilgini almanın yoludur.']
+  ],
+  steps:[
+    {t:'head',mode:'plain',name:'Sponsorlu',sub:'reklam · sosyal medya',av:'₺'},
+    {t:'sys',text:'Videoda tanınmış bir sunucu konuşuyor. Dudakları sese tam uymuyor ama ilk bakışta fark edilmiyor.'},
+    {t:'voice',who:'Sunucuya benzeyen ses',text:'Ben de bu uygulamayla evden ayda 40.000 TL kazanıyorum. Kontenjan sınırlı, acele edin!'},
+    {t:'in',cls:'link',who:'Sponsorlu',text:'kolay-kazanc-firsati.example/basvur'},
+    {t:'in',who:'Sponsorlu',text:'Başvuru ücretsiz. Sadece 299 TL aktivasyon ücreti, ilk haftada geri kazanırsın.'},
+    {t:'sys',text:'Yorumlarda yüzlerce kişi “Ben de kazandım, teşekkürler!” yazmış.'},
+    {t:'ask',q:'Ne yaparsın?',opts:[
+      {label:'Tıklamam. Reklamı şikâyet edip geçerim. Ünlünün yüzü kanıt değil.',res:'best',pts:2,
+       out:[{t:'sys',text:'Hakan Bey reklamı “dolandırıcılık” diye şikâyet ediyor ve sayfayı engelliyor.'},{t:'sys',text:'Sunucunun kendi hesabında bir duyuru var: “Adımı ve yüzümü kullanan reklamlar sahtedir.”'}],
+       why:'Doğru. Ünlülerin yüzü ve sesi yapay zekâyla taklit edilebilir. “Kolay ve hızlı kazanç” ile “önce küçük bir ücret” bir aradaysa bu bir tuzaktır.'},
+      {label:'Önce yorumlara bakarım. Herkes kazandıysa doğrudur.',res:'part',pts:1,
+       out:[{t:'sys',text:'Yorum yapan hesapların çoğu birkaç gün önce açılmış. Hepsi neredeyse aynı cümleleri kuruyor.'}],
+       why:'Kontrol etmek iyi bir refleks ama yorumlar ve beğeniler de sahte hesaplarla, hatta yapay zekâyla üretilebilir. Kolay kazanç vaat eden reklama para ve bilgi verme.'},
+      {label:'Tıklayıp başvururum. 299 TL’ye değer.',res:'bad',pts:0,
+       out:[{t:'sys',text:'Form ad, telefon, T.C. kimlik numarası ve kart bilgisi istiyor. Hakan Bey 299 TL ödüyor.'},{t:'sys',text:'Ertesi gün mesaj geliyor: “Kazancınızı çekmek için 2.500 TL vergi ödeyin.” Kazanç hiç gelmiyor.'}],
+       why:'Kolay kazanç vaadi en eski tuzaklardandır. Önce küçük bir ücret, sonra “vergi” ya da “komisyon” diye daha fazlası istenir. Verdiğin kimlik ve kart bilgisi başka dolandırıcılıklarda da kullanılabilir.'}
+    ]},
+    {t:'head',mode:'chat',name:'Çekiliş Ekibi ✔',sub:'kayıtlı değil',av:'🎁'},
+    {t:'sys',text:'İki gün sonra. Hakan Bey’in kızı Elif’e bir mesaj geliyor.'},
+    {t:'in',who:'Çekiliş Ekibi',text:'Tebrikler Elif! Takip ettiğin sayfanın çekilişinde yeni bir telefon kazandın 🎉'},
+    {t:'in',who:'Çekiliş Ekibi',text:'Ödülünü almak için yalnızca 89 TL kargo ücreti öde. Kart bilgilerini buraya gir:'},
+    {t:'in',cls:'link',who:'Çekiliş Ekibi',text:'odul-teslim.example/kargo'},
+    {t:'in',who:'Çekiliş Ekibi',text:'24 saat içinde ödemezsen ödül başkasına geçer.'},
+    {t:'ask',q:'Elif’in yerinde olsan ne yaparsın?',opts:[
+      {label:'Tıklamam. Mesajı engeller, şikâyet eder ve aileme gösteririm.',res:'best',pts:2,
+       out:[{t:'sys',text:'Elif mesajı engelliyor, şikâyet ediyor ve babasına gösteriyor. Babası: “Bana da benzer bir reklam gelmişti. İyi ki tıklamadın.”'}],
+       why:'Doğru. Katılmadığın bir çekilişi kazanamazsın. Gerçek bir çekiliş, ödülü vermek için senden kart bilgisi istemez.'},
+      {label:'Sayfanın profiline bakarım. Onay işareti varsa öderim.',res:'part',pts:1,
+       out:[{t:'sys',text:'Adın yanında onay işaretine benzeyen bir simge var. Ama bu bir emoji ve hesap iki hafta önce açılmış.'}],
+       why:'Kontrol etmek iyi bir refleks ama yeterli değil. Onay işareti taklit edilebilir, adın yanına konmuş bir emoji bile olabilir. Ödül için ödeme isteniyorsa dur.'},
+      {label:'Sadece 89 TL. Kart bilgilerini girip öderim.',res:'bad',pts:0,
+       out:[{t:'sys',text:'Elif annesinin kart bilgilerini giriyor. Telefona bir onay kodu geliyor, sayfa onu da istiyor.'},{t:'sys',text:'Karttan 89 TL değil, 6.400 TL çekiliyor. Telefon hiç gelmiyor.'}],
+       why:'Küçük ücret yalnızca bir yem. Kart bilgisi ve telefona gelen onay kodu birlikte verilince karttan çok daha fazlası çekilebilir. Böyle bir durumda hemen bankayı arayıp kartı kapattırın.'}
+    ]}
+  ]
+},
+{
+  id:'sanal', tab:'Sanal arkadaş', who:'Herkes için',
+  title:'Hiç görmediğin arkadaş',
+  scene:'Sosyal medyada hiç tanımadığın biri sana yazıyor. Çok ilgili, her mesajına anında cevap veriyor. Üç hafta sonra senden bir şey istiyor.',
+  blurb:'Perşembe gecesi. Ece, üç haftadır sosyal medyada yazıştığı Deniz’den mesaj alıyor.',
+  start:{kind:'chat',time:'Perşembe · 23:05',name:'Deniz ✨',sub:'sosyal medya · mesaj',av:'D',btn:'Mesajı aç',preview:'Ece, sana bir şey söylemem lazım…',hint:'Mesajı açmak için düğmeye dokun.'},
+  flags:[
+    ['Hızlı yakınlık','Kısa sürede “en iyi arkadaşın” olmaya çalışan biri güvenini kazanmak istiyor olabilir.'],
+    ['Hep bir bahane','Görüntülü aramadan ve yüz yüze görüşmeden hep kaçması büyük bir uyarıdır.'],
+    ['Para ve sır','Para, kod ya da özel fotoğraf isteyip “kimseye söyleme” diyorsa yazışmayı bitir, bir yetişkine anlat.']
+  ],
+  steps:[
+    {t:'head',mode:'chat',name:'Deniz ✨',sub:'çevrimiçi',av:'D'},
+    {t:'sys',text:'Üç haftadır her gün yazışıyorlar. Deniz her mesaja anında, uzun ve özenli cevaplar veriyor.'},
+    {t:'sys',text:'Görüntülü arama teklifine hep bir bahanesi var: “Kameram bozuk”, “Evde herkes uyuyor”.'},
+    {t:'in',who:'Deniz',text:'Ece, seninle konuşmak bana çok iyi geliyor. Kimse beni senin kadar anlamıyor.'},
+    {t:'in',who:'Deniz',text:'Başım dertte. 2.000 TL lazım, haftaya hemen geri veririm.'},
+    {t:'in',who:'Deniz',text:'Lütfen ailene söyleme, beni yanlış anlarlar.'},
+    {t:'ask',q:'Ne yaparsın?',opts:[
+      {label:'Para göndermem. Yazışmayı bitirir, hesabı engeller ve ailemle konuşurum.',res:'best',pts:2,
+       out:[{t:'out',text:'Üzgünüm, para gönderemem.'},{t:'sys',text:'Deniz’in mesajları birden sertleşiyor. Ece hesabı engelliyor ve annesine anlatıyor.'}],
+       why:'Doğru. Yüz yüze tanımadığın kişiye para gönderme. “Ailene söyleme” diyen biri, yardım almanı engellemek istiyor. Engelle, şikâyet et ve güvendiğin bir yetişkine anlat.'},
+      {label:'Önce görüntülü konuşalım derim. Görürsem gönderirim.',res:'part',pts:1,
+       out:[{t:'out',text:'Önce görüntülü konuşalım.'},{t:'in',who:'Deniz',text:'Kameram hâlâ bozuk ama sana sesli mesaj atayım 🎤'},{t:'sys',text:'Gelen sesli mesaj çok doğal. Ama ses de yapay zekâyla üretilebilir.'}],
+       why:'Görmek istemek iyi bir refleks ama yeterli değil. Ses ve görüntü yapay zekâyla üretilebilir. Kim olursa olsun, yüz yüze tanımadığın kişiye para gönderme.'},
+      {label:'Gönderirim. Onu artık tanıyorum, bana yalan söylemez.',res:'bad',pts:0,
+       out:[{t:'out',text:'Tamam, gönderiyorum.'},{t:'in',who:'Deniz',text:'Çok teşekkürler 🙏 Bir şey daha istesem…'},{t:'sys',text:'Haftaya para gelmiyor. Yeni istekler geliyor, sonra hesap ortadan kayboluyor.'}],
+       why:'Haftalarca güven kazanıp sonra para istemek bilinen bir yöntemdir. İlk ödemeden sonra istekler genellikle artar. Bir şey ters gittiyse utanma, hemen bir yetişkine anlat.'}
+    ]},
+    {t:'head',mode:'chat',name:'Deniz ✨',sub:'son görülme 03:40',av:'D'},
+    {t:'sys',text:'Ece eski mesajları baştan okuyor ve bazı şeyleri fark ediyor.'},
+    {t:'sys',text:'Gece 03:40’ta bile saniyeler içinde uzun, hatasız cevaplar gelmiş. Kişisel sorulara hep genel cevaplar vermiş.'},
+    {t:'in',who:'Deniz',text:'Neden cevap vermiyorsun? Arkadaşlığımız bu kadar mıydı? 😢'},
+    {t:'ask',q:'Bu işaretler neyi gösterebilir?',opts:[
+      {label:'Karşımdaki, yapay zekâyla yazışan bir dolandırıcı olabilir. Engelleyip şikâyet ederim.',res:'best',pts:2,
+       out:[{t:'sys',text:'Ece hesabı engelliyor ve şikâyet ediyor. Arkadaşlarına soruyor: aynı hesap iki kişiye daha yazmış.'}],
+       why:'Doğru. Dolandırıcılar yapay zekâyla aynı anda birçok kişiyle, gece gündüz, ilgili ve kusursuz yazışabilir. Her an hazır, hep anlayışlı ama hiç görüşmeyen biri ciddi bir uyarı işaretidir.'},
+      {label:'Belki sadece yalnız biri. Yazışırım ama para konusunu açmam.',res:'part',pts:1,
+       out:[{t:'sys',text:'Birkaç gün sonra yeni bir istek geliyor: “Telefonuna gelen kodu söyler misin? Hesabıma giremiyorum.”'}],
+       why:'Para göndermemek iyi ama tuzak her zaman parayla gelmez. Kod, kişisel bilgi ya da fotoğraf da istenebilir. Bu işaretleri görünce yazışmayı bitirmek en güvenlisi.'},
+      {label:'Hiçbir şey göstermez. Bu kadar ilgili biri sahte olamaz.',res:'bad',pts:0,
+       out:[{t:'out',text:'Özür dilerim, kırılma lütfen.'},{t:'in',who:'Deniz',text:'O zaman bu kez 5.000 TL lazım, son kez 🙏'}],
+       why:'İlgili ve anlayışlı olması gerçek olduğunu göstermez. Yapay zekâ, duygularına uygun cevaplar üretebilir. Suçluluk hissettirmek de baskı kurmanın bir yoludur.'}
+    ]}
+  ]
 }
 ];
+
+const MAX=CH.length*4;
+const SITE='https://meb.ai/NyD0jo';
 
 /* ---------- Durum ve öğeler ---------- */
 const S={pts:{},done:{}};
@@ -827,7 +935,9 @@ function buildOverlay(i){
   if(c.preview)O.append(el('p','o-prev',c.preview));
   const b=el('button','answer');
   b.type='button';
-  b.innerHTML=c.kind==='call'
+  b.innerHTML=c.kind==='post'
+    ?'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>'
+    :c.kind==='call'
     ?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
     :'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
   b.insertAdjacentText('beforeend',c.btn);
@@ -878,10 +988,9 @@ function renderTabs(){
 /* ---------- Karne ---------- */
 let kShareText='';
 function updateKShare(total,n){
-  let url='';
-  try{const u=location.href;if(/^https?:/i.test(u))url=u.split('#')[0]}catch(e){}
-  kShareText='Okulumuz uyarıyor: Yapay zekâ dolandırıcılığına karşı 3 kısa hikâyelik bir test var. '
-    +(n===3?total+' / 12 puan aldım. Sen kaç puan alırsın? ':'Sen de dene. ')
+  const url=SITE;
+  kShareText='Okulumuz uyarıyor: Yapay zekâ dolandırıcılığına karşı 5 kısa hikâyelik bir test var. '
+    +(n===CH.length?total+' / '+MAX+' puan aldım. Sen kaç puan alırsın? ':'Sen de dene. ')
     +(url?'\n'+url:'');
   $('#kWa').href='https://wa.me/?text='+encodeURIComponent(kShareText);
 }
@@ -896,7 +1005,8 @@ $('#kShare').addEventListener('click',async()=>{
 function renderKarne(){
   const total=CH.reduce((a,c,i)=>a+(S.done[i]?sum(S.pts[c.id]):0),0);
   const n=CH.filter((c,i)=>S.done[i]).length;
-  $('#total').textContent='Puan '+total+' / 12';
+  $('#total').textContent='Puan '+total+' / '+MAX;
+  $('#kOf').textContent='/ '+MAX;
   $('#kScore').textContent=n?String(total):'–';
   const B=$('#kBars');
   B.textContent='';
@@ -910,11 +1020,11 @@ function renderKarne(){
     row.append(el('span',null,c.tab),bar,el('span','n',S.done[i]?p+'/4':'–'));
     B.append(row);
   });
-  let title='Henüz bitmedi',text='Üç hikâyeyi tamamla.';
-  if(n&&n<3){title=n+' hikâye tamam';text=(3-n)+' hikâye kaldı. Bitirince karnen burada görünür.'}
-  if(n===3){
-    if(total>=11){title='Doğrulama refleksin güçlü';text='Şimdi bunu ailene ve sınıfına öğret. Aile şifresi önerisini birlikte belirleyin.'}
-    else if(total>=7){title='İyi gidiyorsun';text='Çoğu tuzağı gördün. Yarım kalan yerler için beş kuralı oku ve tekrar dene.'}
+  let title='Henüz bitmedi',text='Beş hikâyeyi tamamla.';
+  if(n&&n<CH.length){title=n+' hikâye tamam';text=(CH.length-n)+' hikâye kaldı. Bitirince karnen burada görünür.'}
+  if(n===CH.length){
+    if(total>=MAX*.9){title='Doğrulama refleksin güçlü';text='Şimdi bunu ailene ve sınıfına öğret. Aile şifresi önerisini birlikte belirleyin.'}
+    else if(total>=MAX*.6){title='İyi gidiyorsun';text='Çoğu tuzağı gördün. Yarım kalan yerler için yedi kuralı oku ve tekrar dene.'}
     else{title='Bu hikâyeler gerçek insanların başına geliyor';text='Kuralları oku, sonra tekrar dene. Herkes tuzağa düşebilir, önemli olan öğrenmek.'}
   }
   $('#kTitle').textContent=title;
@@ -941,15 +1051,16 @@ newCode();
 
 /* ---------- Paylaşım ---------- */
 (function(){
-  let url='';
-  try{const u=location.href;if(/^https?:/i.test(u))url=u.split('#')[0]}catch(e){}
-  const text='Yapay zekâ ile taklit edilen sesler ve çalınan hesaplar artık çok inandırıcı. Beş kural:\n'
+  const url=SITE;
+  const text='Yapay zekâyla taklit edilen sesler, çalınan hesaplar ve sahte sosyal medya paylaşımları artık çok inandırıcı. Yedi kural:\n'
     +'1) Acil para ya da kod isteyen aramayı kapat, kişiyi kayıtlı numarasından kendin ara.\n'
     +'2) Ailenle yalnızca sizin bildiğiniz bir “aile şifresi” belirleyin.\n'
     +'3) Doğrulama kodunu ve şifreni kimseyle paylaşma. WhatsApp’ta iki adımlı doğrulamayı aç.\n'
     +'4) Para isteyen her mesajı başka biriyle konuş.\n'
     +'5) Ses ve görüntü artık kanıt değil.\n'
-    +'Üç kısa hikâyeyle dene:'+(url?'\n'+url:'');
+    +'6) “Kolay kazanç” ve “ödül kazandın” paylaşımlarına tıklama.\n'
+    +'7) Yüz yüze tanımadığın kişiye para, kod ya da özel fotoğraf gönderme.\n'
+    +'Beş kısa hikâyeyle dene:'+(url?'\n'+url:'');
   const ta=$('#paylasMetni');
   ta.value=text;
   $('#waLink').href='https://wa.me/?text='+encodeURIComponent(text);
